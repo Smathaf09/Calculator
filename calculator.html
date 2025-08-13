@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+    <div class="calculator">
+       <div class="display"></div>
+       <div class="numbers">
+       <div class="row1">
+          <div class="box">9</div>
+          <div class="box">8</div>
+          <div class="box">7</div>
+          <div class="box">+</div>
+       </div>
+       <div class="row2">
+          <div class="box">6</div>
+          <div class="box">5</div>
+          <div class="box">4</div>
+          <div class="box">-</div>
+       </div>
+       <div class="row3">
+          <div class="box">3</div>
+          <div class="box">2</div>
+          <div class="box">1</div>
+          <div class="box">*</div>
+       </div>
+       <div class="row4">
+          <div class="box">.</div>
+          <div class="box">0</div>
+          <div class="box">=</div>
+          <div class="box">/</div>
+       </div>
+       </div>
+       <div class="lastRow">
+       <button id="erase">Erase</button>
+       <button id="backspace">Backspace</button>
+       </div>
+    </div>
+    <script>
+      let boxes=document.querySelectorAll(".box");
+      let display=document.querySelector(".display");
+      let erase=document.querySelector("#erase");
+      let backspace=document.querySelector("#backspace");
+
+      let clickedItems="";
+       
+      erase.addEventListener("click",()=>{
+         clickedItems="";
+         display.innerHTML=`<b>${clickedItems}</b>`;
+      });
+
+      backspace.addEventListener("click",()=>{
+         clickedItems=clickedItems.slice(0,-1);
+         display.innerHTML=`<b>${clickedItems}</b>`;
+      })
+
+      boxes.forEach(box=>{
+         box.addEventListener("click",()=>{
+            if(box.textContent==="=")Compute(clickedItems);
+            else clickedItems+=box.textContent;
+            if(display.innerHTML!="<b>Error</b>")
+            display.innerHTML=`<b>${clickedItems}</b>`
+         })
+      })
+
+      function Compute(exp){
+        try{
+         let result=eval(exp);
+         display.innerHTML=`<b>${result}</b>`;
+         clickedItems=result.toString();
+
+        }catch(e){
+         display.innerHTML="<b>Error</b>";
+         clickedItems="";
+
+         setTimeout(()=>{
+            display.innerHTML="";
+         },2000);
+        }
+      }
+    </script>
+</body>
+</html>
